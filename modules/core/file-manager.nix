@@ -10,6 +10,8 @@
     ];
   };
 
+  programs.luciole.enable = true;
+
   # Enable Yazi
   programs.yazi = {
     enable = true;
@@ -42,4 +44,14 @@
     xdg-user-dirs
     xdg-user-dirs-gtk
   ];
+
+  xdg.portal = {
+    enable = true;
+
+    config = {
+      common = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+      };
+    };
+  };
 }

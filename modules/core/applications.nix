@@ -15,8 +15,6 @@
     loaf
   ];
 
-  programs.luciole.enable = true;
-
   programs.steam.enable = true;
   programs.gpu-screen-recorder.enable = true;
   programs.kdeconnect.enable = true;
