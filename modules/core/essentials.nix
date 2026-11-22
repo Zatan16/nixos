@@ -71,6 +71,7 @@
     # Themes
     bibata-cursors
     papirus-icon-theme
+    gruvbox-plus-icons
     gnome-themes-extra
     adw-gtk3
 
