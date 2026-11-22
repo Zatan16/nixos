@@ -8,8 +8,6 @@
     vivaldi-ffmpeg-codecs
     gedit
     vesktop # Discord
-    gnome-system-monitor # Process Monitor
-    kdePackages.plasma-systemmonitor
     evince # PDF Viewer
     viewnior  # Image Viewer
     cheese # Camera
