@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    niri-nix.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
+    niri.url = "github:niri-wm/niri";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     noctalia-v4.url = "github:noctalia-dev/noctalia/legacy-v4";
     luciole.url = "github:noctalia-dev/luciole/cachix";
@@ -23,7 +23,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, niri-nix, stylix, nix-flatpak, home-manager, openclaw, opencode, lmstudio, freesmlauncher, loaf, umbriel, luciole, ...}@inputs: {
+  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, opencode, lmstudio, freesmlauncher, loaf, umbriel, luciole, ...}@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -41,7 +41,7 @@
 
             opencode.overlays.default
             lmstudio.overlays.default
-            niri-nix.overlays.niri-nix
+            niri.overlays.default
           ];
         }
 
