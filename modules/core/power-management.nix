@@ -7,6 +7,7 @@
 
   networking.networkmanager.wifi.powersave = true;
   hardware.bluetooth.powerOnBoot = false;
+  services.intel-lpmd.enable = true;
 
   boot.kernelParams = [
     "pcie_aspm.policy=powersupersave"
