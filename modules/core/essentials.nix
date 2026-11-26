@@ -33,40 +33,29 @@
     lm_sensors
     libinput
     brightnessctl
-
-    # Power & Battery
+    playerctl
     acpi
-
-    # System Monitoring & Stats
     btop
     nvtopPackages.full
     fastfetch
     sysstat
-
-    # Clipboard
     wl-clipboard
-
-    # wtype
     dotool
     wtype
-
-    # Emojis
-    # bemoji
-    # fuzzel
-
-    # Xorg in Wayland
+    gcc
     xwayland-satellite
-
-    # NodeJS
     nodejs_22
-
-    # SSD Health
     smartmontools
-
     pulseaudio
-
-    # QR Code generator
     qrencode
+    blueman
+    tree
+    psmisc
+    ffmpeg
+
+    (python3.withPackages (ps: with ps; [
+      syncedlyrics
+    ]))
 
     # Themes
     bibata-cursors
@@ -74,8 +63,6 @@
     gruvbox-plus-icons
     gnome-themes-extra
     adw-gtk3
-
-    tree
   ]) ++ [
     config.boot.kernelPackages.turbostat
   ];
