@@ -54,9 +54,9 @@
   };
 
   environment.sessionVariables = {
-    GTK_USE_PORTAL = "1";
-    GDK_DEBUG = "portals";
-    SAL_USE_VLCPLUGIN = "gtk3";
+    # GTK_USE_PORTAL = "1";
+    # GDK_DEBUG = "portals";
+    # SAL_USE_VLCPLUGIN = "gtk3";
   };
 
   home-manager.users.zayaan = import ../../home;
