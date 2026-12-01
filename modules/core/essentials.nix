@@ -51,7 +51,11 @@
     blueman
     tree
     psmisc
-    ffmpeg
+    libnotify # notify-send
+    evtest
+    qpdf
+    img2pdf
+    ocrmypdf
 
     (python3.withPackages (ps: with ps; [
       syncedlyrics

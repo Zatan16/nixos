@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   # Enable Thunar + Plugins
@@ -24,10 +24,11 @@
   # Install Helper Packages Globally
   environment.systemPackages = with pkgs; [
     # Yazi Preview & Search Helpers
+    ffmpeg
     ffmpegthumbnailer # Video previews
     p7zip              # Archive previews/extraction
     jq                 # JSON formatting
-    poppler            # PDF thumbnails (`pdftoppm`)
+    poppler           # PDF thumbnails (`pdftoppm`)
     fd                 # File search
     ripgrep            # Text search
     fzf                # Fuzzy finding
@@ -49,8 +50,10 @@
     enable = true;
 
     config = {
-      common = {
-        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+      niri = {
+        default = lib.mkForce [ "umbriel" "gnome" ];
+        "org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "luciole" "gnome" ];
+        "org.freedesktop.impl.portal.ScreenCast" = lib.mkForce [ "umbriel" "gnome" ];
       };
     };
   };

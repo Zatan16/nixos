@@ -27,5 +27,6 @@
     haruna
     celluloid
     vlc
+    stirling-pdf-desktop
   ];
 }
