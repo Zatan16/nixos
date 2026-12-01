@@ -6,7 +6,7 @@
     niri.url = "github:niri-wm/niri";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     noctalia-v4.url = "github:noctalia-dev/noctalia/legacy-v4";
-    luciole.url = "github:noctalia-dev/luciole/cachix";
+    luciole.url = "github:noctalia-dev/luciole/main";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
     stylix.url = "github:danth/stylix";
     home-manager.url = "github:nix-community/home-manager/master";
