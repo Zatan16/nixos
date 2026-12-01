@@ -5,6 +5,7 @@
     cozette
     noto-fonts
     nerd-fonts.noto
+    hermit
   ];
 
   fonts.fontconfig = {
