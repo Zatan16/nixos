@@ -2,8 +2,8 @@
 
 {
   powerManagement.enable = true;
-  powerManagement.powertop.enable = true;   # applies powertop auto-tune at boot
-  services.thermald.enable = true;          # Intel only
+  powerManagement.powertop.enable = true;
+  services.thermald.enable = true;
 
   networking.networkmanager.wifi.powersave = true;
   hardware.bluetooth.powerOnBoot = false;
@@ -11,43 +11,75 @@
 
   boot.kernelParams = [
     "pcie_aspm.policy=powersupersave"
-    # "nvme.noacpi=1"                         # only if NVMe idle power is bad; test it
-    # AMD: "amd_pstate=active"
-    # Intel: i915.enable_psr=1 is usually default on newer kernels
   ];
 
-  zramSwap.enable = true;                   # less disk I/O than swapfile
-  # services.journald.settings.Journal.SystemMaxUse = "200M";
+  # zramSwap.enable = true;
 
-  services.tuned = {
+  # services.tuned = {
+  #   enable = true;
+  #   ppdSupport = true;             # enables tuned-ppd (power-profiles-daemon API)
+
+  #   ppdSettings = {
+  #     main = {
+  #       default = "balanced";
+  #       battery_detection = true;  # use the [battery] mapping when on battery
+  #     };
+  #     profiles = {
+  #       power-saver = "my-saver";
+  #       balanced    = "balanced";
+  #       performance = "throughput-performance";
+  #     };
+  #     battery = {
+  #       balanced = "balanced-battery";   # balanced maps to this on battery
+  #     };
+  #   };
+  # 
+  #   profiles.my-saver = {
+  #     main.include = "powersave";
+  #     cpu = {
+  #       energy_performance_preference = "power";
+  #       no_turbo = true;               # disable boost
+  #     };
+  #     sysfs = {
+  #       "/sys/module/pcie_aspm/parameters/policy" = "powersupersave";
+  #     };
+  #     video.radeon_powersave = "dpm-battery";
+  #   };
+  # };
+
+  services.tlp = {
     enable = true;
-    ppdSupport = true;             # enables tuned-ppd (power-profiles-daemon API)
+    pd.enable = true;
 
-    ppdSettings = {
-      main = {
-        default = "balanced";
-        battery_detection = true;  # use the [battery] mapping when on battery
-      };
-      profiles = {
-        power-saver = "my-saver";
-        balanced    = "balanced";
-        performance = "throughput-performance";
-      };
-      battery = {
-        balanced = "balanced-battery";   # balanced maps to this on battery
-      };
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "performance";
+      CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
+
+      CPU_ENERGY_PERF_POLICY_ON_BAT = "power";
+      CPU_ENERGY_PERF_POLICY_ON_AC = "performance";
+
+      CPU_MIN_PERF_ON_AC = 0;
+      CPU_MAX_PERF_ON_AC = 100;
+      CPU_MIN_PERF_ON_BAT = 0;
+      CPU_MAX_PERF_ON_BAT = 20;
+
+      # Optional helps save long term battery health
+      START_CHARGE_THRESH_BAT1 = 40; # 40 and below it starts to charge
+      STOP_CHARGE_THRESH_BAT1 = 80;  # 80 and above it stops charging
     };
-    
-    profiles.my-saver = {
-      main.include = "powersave";
-      cpu = {
-        energy_performance_preference = "power";
-        no_turbo = true;               # disable boost
+  };
+
+  services.auto-cpufreq = {
+    enable = true;
+    settings = {
+      battery = {
+        governor = "powersave";
+        turbo = "never";
       };
-      sysfs = {
-        "/sys/module/pcie_aspm/parameters/policy" = "powersupersave";
+      charger = {
+        governor = "performance";
+        turbo = "auto";
       };
-      video.radeon_powersave = "dpm-battery";
     };
   };
 }
