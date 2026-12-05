@@ -107,6 +107,7 @@
       PasswordAuthentication = false;   # keys only
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
+      X11Forwarding = true;
     };
   };
 
