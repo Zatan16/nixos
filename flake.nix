@@ -12,7 +12,6 @@
     home-manager.url = "github:nix-community/home-manager/master";
     openclaw.url = "github:Scout-DJ/openclaw-nix";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
-    opencode.url = "github:dan-online/opencode-nix";
     lmstudio.url = "github:Daaboulex/lmstudio-nix";
     freesmlauncher.url = "github:FreesmTeam/FreesmLauncher";
     umbriel.url = "github:noctalia-dev/umbriel";
@@ -23,7 +22,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, opencode, lmstudio, freesmlauncher, loaf, umbriel, luciole, ...}@inputs: {
+  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, loaf, umbriel, luciole, ...}@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -39,7 +38,6 @@
           nixpkgs.overlays = [
             loaf.overlays.default
 
-            opencode.overlays.default
             lmstudio.overlays.default
             niri.overlays.default
           ];
