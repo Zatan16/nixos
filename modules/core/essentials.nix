@@ -56,6 +56,9 @@
     qpdf
     img2pdf
     ocrmypdf
+    ghostscript_headless
+    poppler-utils
+    file
 
     (python3.withPackages (ps: with ps; [
       syncedlyrics
