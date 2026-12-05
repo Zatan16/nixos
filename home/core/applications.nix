@@ -28,5 +28,6 @@
     celluloid
     vlc
     stirling-pdf-desktop
+    rustdesk-flutter
   ];
 }
