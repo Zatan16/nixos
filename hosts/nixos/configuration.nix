@@ -65,12 +65,21 @@
 
   programs.zsh = {
     enable = true;
+    autosuggestions.enable = true;
+    enableCompletion = true;
     interactiveShellInit = ''
       bindkey '^R' undefined-key
       bindkey '^F' atuin-search
       bindkey '^[[1;5C' forward-word
       bindkey '^[[1;5D' backward-word
+
+      source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
     '';
+
+    ohMyZsh = {
+      enable = true;
+      plugins = [ "sudo" "command-not-found" ];
+    };
   };
   users.defaultUserShell = pkgs.zsh;
 
