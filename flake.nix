@@ -15,14 +15,13 @@
     lmstudio.url = "github:Daaboulex/lmstudio-nix";
     freesmlauncher.url = "github:FreesmTeam/FreesmLauncher";
     umbriel.url = "github:noctalia-dev/umbriel";
-
-    loaf = {
-      # url = "github:Zatan16/loaf-fm";
-      url = "github:m-uvex/loaf-fm";
+    flarial-launcher = {
+      url = "path:./packages/flarial-launcher";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, loaf, umbriel, luciole, ...}@inputs: {
+  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, umbriel, luciole, flarial-launcher, ...}@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -36,10 +35,9 @@
 
         {
           nixpkgs.overlays = [
-            loaf.overlays.default
-
             lmstudio.overlays.default
             niri.overlays.default
+            flarial-launcher.overlays.default
           ];
         }
 

@@ -12,7 +12,7 @@
     glib
     scrcpy
     baobab
-    loaf
+    flarial-launcher
   ];
 
   programs.steam.enable = true;
