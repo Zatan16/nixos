@@ -290,6 +290,22 @@
         "type": "github"
       }
     },
+    "ip-changer": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./packages/ip-changer",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/ip-changer",
+        "type": "path"
+      },
+      "parent": []
+    },
     "libnbtplusplus": {
       "flake": false,
       "locked": {
@@ -748,6 +764,7 @@
         "flarial-launcher": "flarial-launcher",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
+        "ip-changer": "ip-changer",
         "lmstudio": "lmstudio",
         "luciole": "luciole",
         "niri": "niri",

@@ -29,5 +29,8 @@
     vlc
     stirling-pdf-desktop
     rustdesk-flutter
+    proton-vpn-cli
+    rclone
+    ip-changer
   ];
 }

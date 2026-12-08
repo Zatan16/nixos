@@ -19,9 +19,13 @@
       url = "path:./packages/flarial-launcher";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ip-changer = {
+      url = "path:./packages/ip-changer";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, umbriel, luciole, flarial-launcher, ...}@inputs: {
+  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, umbriel, luciole, flarial-launcher, ip-changer, ...}@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -38,6 +42,7 @@
             lmstudio.overlays.default
             niri.overlays.default
             flarial-launcher.overlays.default
+            ip-changer.overlays.default
           ];
         }
 
