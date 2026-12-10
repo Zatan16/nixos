@@ -13,12 +13,17 @@
     scrcpy
     baobab
     flarial-launcher
+    opencode
+    openclaw
+  ];
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "openclaw-2026.10.5"
   ];
 
   programs.steam.enable = true;
   programs.gpu-screen-recorder.enable = true;
   programs.kdeconnect.enable = true;
-  programs.gnome-disks.enable = true;
 
   environment.shellAliases = {
     gparted = "sudo -E gparted";

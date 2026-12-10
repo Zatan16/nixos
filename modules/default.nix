@@ -19,8 +19,6 @@
 
     ./services/flatpak.nix
     ./services/gnome-keyring.nix
-    # ./services/ollama.nix
-    ./services/opencode.nix
     ./services/python.nix
 
     ./services/custom/noctalia.nix
