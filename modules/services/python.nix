@@ -50,6 +50,7 @@
         pygobject3
         psutil
         pillow
+        tomlkit
       ]);
     in
     runCommand "python3-gtk-env" {
