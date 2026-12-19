@@ -5,6 +5,7 @@
 
   environment.systemPackages = with pkgs; [
     git
+    gh
     vivaldi
     vivaldi-ffmpeg-codecs
     android-tools
