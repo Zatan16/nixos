@@ -6,6 +6,7 @@
     noto-fonts
     nerd-fonts.noto
     hermit
+    vista-fonts
   ];
 
   fonts.fontconfig = {
