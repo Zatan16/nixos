@@ -31,6 +31,7 @@
     rustdesk-flutter
     proton-vpn-cli
     rclone
+    rtk # Rust Token Killer: compresses shell output for OpenCode (plugins/rtk.ts)
     ip-changer
     prism
   ];
