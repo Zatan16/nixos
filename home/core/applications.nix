@@ -32,5 +32,6 @@
     proton-vpn-cli
     rclone
     ip-changer
+    prism
   ];
 }

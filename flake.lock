@@ -759,6 +759,22 @@
         "type": "github"
       }
     },
+    "prism-download-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./packages/prism-download-manager",
+        "type": "path"
+      },
+      "original": {
+        "path": "./packages/prism-download-manager",
+        "type": "path"
+      },
+      "parent": []
+    },
     "root": {
       "inputs": {
         "flarial-launcher": "flarial-launcher",
@@ -774,6 +790,7 @@
         "noctalia-greeter": "noctalia-greeter",
         "noctalia-v4": "noctalia-v4",
         "openclaw": "openclaw",
+        "prism-download-manager": "prism-download-manager",
         "stylix": "stylix",
         "umbriel": "umbriel"
       }

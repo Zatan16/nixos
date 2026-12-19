@@ -23,9 +23,13 @@
       url = "path:./packages/ip-changer";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    prism-download-manager = {
+      url = "path:./packages/prism-download-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, umbriel, luciole, flarial-launcher, ip-changer, ...}@inputs: {
+  outputs = { self, nixpkgs, niri, stylix, nix-flatpak, home-manager, openclaw, lmstudio, freesmlauncher, umbriel, luciole, flarial-launcher, ip-changer, prism-download-manager, ...}@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
@@ -43,6 +47,7 @@
             niri.overlays.default
             flarial-launcher.overlays.default
             ip-changer.overlays.default
+            prism-download-manager.overlays.default
           ];
         }
 
