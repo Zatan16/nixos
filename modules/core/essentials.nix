@@ -41,6 +41,7 @@
     sysstat
     wl-clipboard
     dotool
+    ydotool
     wtype
     gcc
     xwayland-satellite
