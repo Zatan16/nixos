@@ -36,7 +36,7 @@
     playerctl
     acpi
     btop
-    nvtopPackages.full
+    nvtop
     fastfetch
     sysstat
     wl-clipboard
