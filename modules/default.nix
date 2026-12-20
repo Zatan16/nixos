@@ -9,6 +9,7 @@
     ./core/silent-boot.nix
     ./core/waydroid.nix
     ./core/power-management.nix
+    ./core/hp-charge-limit.nix
     # ./core/virtualisation.nix
     # ./core/android-sdk.nix
 

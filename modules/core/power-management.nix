@@ -63,9 +63,10 @@
       CPU_MIN_PERF_ON_BAT = 0;
       CPU_MAX_PERF_ON_BAT = 20;
 
-      # Optional helps save long term battery health
-      START_CHARGE_THRESH_BAT1 = 40; # 40 and below it starts to charge
-      STOP_CHARGE_THRESH_BAT1 = 80;  # 80 and above it stops charging
+      # Battery charge thresholds are handled by hp-charge-limit-rs
+      # (this laptop has no sysfs charge threshold interface for TLP).
+      # START_CHARGE_THRESH_BAT1 = 40;
+      # STOP_CHARGE_THRESH_BAT1 = 80;
     };
   };
 
