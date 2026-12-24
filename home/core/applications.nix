@@ -35,5 +35,6 @@
     ip-changer
     prism
     nirimod
+    obsidian
   ];
 }
